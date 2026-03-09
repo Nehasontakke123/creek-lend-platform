@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #64748b;
+    --secondary-foreground: #ffffff;
+    --card: rgba(255, 255, 255, 0.7);
+    --card-foreground: #0f172a;
+    --border: #e2e8f0;
+    --ring: #3b82f6;
+  }
+
+  /* Dark mode settings, modern sleek dark mode */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #020617;
+      --foreground: #f8fafc;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #94a3b8;
+      --secondary-foreground: #020617;
+      --card: rgba(15, 23, 42, 0.7);
+      --card-foreground: #f8fafc;
+      --border: #1e293b;
+      --ring: #60a5fa;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
+    background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Classes */
+  .glass-card {
+    @apply bg-[var(--card)] backdrop-blur-xl border border-[var(--border)] shadow-xl rounded-2xl;
+  }
+  
+  .glass-input {
+    @apply bg-transparent border border-[var(--border)] rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-transparent transition-all;
+  }
+  
+  .btn-primary {
+    @apply bg-[var(--primary)] text-[var(--primary-foreground)] rounded-full px-6 py-3 font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-[var(--foreground)] border border-[var(--border)] rounded-full px-6 py-3 font-semibold hover:bg-[var(--border)] transition-all duration-300;
+  }
+}
